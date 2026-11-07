@@ -1,0 +1,62 @@
+<!doctype html>
+<!-- Norme sulla privacy di BattleGrid, richieste da Google per pubblicare l'accesso con Google (docs/piani/PIANO_CLOUD.md, C5).
+     Pubblicata con conferma.html dal repository frarocca/battlegrid-conferma. Colori da tokens.css. -->
+<html lang="it">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="referrer" content="no-referrer">
+<meta http-equiv="Content-Security-Policy" content="default-src 'none'; style-src 'unsafe-inline'">
+<title>BattleGrid: privacy</title>
+<style>
+  :root {
+    --bg: #150a0e; --line: #45353b; --rule: #30232a; --text: #f1e6e4; --muted: #b39fa3; --note: #cdbfc2;
+    --gold: #e0899a; --brass: #c99a3e; --brass-hi: #ecc66e; --red: #e8837a;
+    --display: 'Macondo', 'Old Standard TT', Georgia, serif; --serif: 'Old Standard TT', Georgia, 'Palatino Linotype', serif;
+  }
+  html, body { height: 100%; margin: 0; overflow-x: clip; }
+  body {
+    display: grid; place-items: center; padding: 32px 20px; box-sizing: border-box;
+    background: var(--bg); color: var(--text); font: 18px/1.55 var(--serif);
+    overflow-x: clip;
+  }
+  main { position: relative; isolation: isolate; max-width: 30rem; }
+  /* Velo di griglia da battaglia dietro al marchio, come nella pagina d'ingresso dell'app. */
+  main::before {
+    content: ''; position: absolute; inset: -30% -25%; z-index: -1;
+    background-image: linear-gradient(var(--rule) 1px, transparent 1px), linear-gradient(90deg, var(--rule) 1px, transparent 1px);
+    background-size: 40px 40px; background-position: center;
+    -webkit-mask-image: radial-gradient(closest-side, #000 30%, transparent);
+    mask-image: radial-gradient(closest-side, #000 30%, transparent);
+  }
+  .mark { margin: 0; font: 400 clamp(52px, 14vw, 96px)/.9 var(--display); color: var(--gold); }
+  .mark::after {
+    content: ''; display: block; width: min(100%, 360px); height: 4px; margin-top: 18px;
+    border-top: 1px solid var(--brass-hi); border-bottom: 1px solid var(--brass);
+  }
+  h2 { margin: 26px 0 8px; font: 400 28px/1.2 var(--display); }
+  p { margin: 0 0 12px; color: var(--note); }
+  .small { color: var(--muted); font-size: 15px; }
+  a { color: var(--brass-hi); }
+  a:focus-visible { outline: 2px solid var(--gold); outline-offset: 2px; }
+  ul { margin: 0 0 12px; padding-left: 1.2em; color: var(--note); }
+  li { margin-bottom: 6px; }
+</style>
+</head>
+<body>
+<main>
+  <h1 class="mark">BattleGrid</h1>
+  <h2>Norme sulla privacy</h2>
+  <p>BattleGrid è un'app per giocare battaglie tattiche da tavolo. Funziona anche senza account; il cloud serve solo a ritrovare i tuoi dati su più dispositivi.</p>
+  <h2>Cosa salviamo</h2>
+  <ul>
+    <li>L'indirizzo email dell'account e, se entri con Google o GitHub, il nome e l'immagine del profilo che il servizio ci passa. Non chiediamo altri permessi.</li>
+    <li>Le schede, i salvataggi e le impostazioni che sincronizzi, con le immagini che hai caricato (sfondi, ritratti).</li>
+  </ul>
+  <p>I dati stanno su <a href="https://supabase.com/privacy">Supabase</a>, visibili solo al tuo account. Non li vendiamo, non li condividiamo e non usiamo pubblicità né tracciamento.</p>
+  <h2>Cancellazione</h2>
+  <p>Per cancellare l'account e tutti i dati nel cloud scrivi a <a href="mailto:developer.frarocca@gmail.com">developer.frarocca@gmail.com</a> dall'indirizzo dell'account: li eliminiamo entro 30 giorni. I dati sul dispositivo restano finché non disinstalli l'app.</p>
+  <p class="small">Ultimo aggiornamento: 7 novembre 2026.</p>
+</main>
+</body>
+</html>
