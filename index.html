@@ -1,0 +1,80 @@
+<!doctype html>
+<!-- Pagina d'arrivo del link di conferma dell'email (docs/piani/PIANO_CLOUD.md, C4). Supabase conferma l'account
+     prima di reindirizzare qui: la pagina dice solo di tornare nell'app e accedere. Statica, senza richieste di rete;
+     i gettoni nell'indirizzo (#access_token=…) non vengono letti e si tolgono dalla barra. Colori da tokens.css. -->
+<html lang="it">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="referrer" content="no-referrer">
+<meta http-equiv="Content-Security-Policy" content="default-src 'none'; style-src 'unsafe-inline'; script-src 'unsafe-inline'">
+<title>BattleGrid: email confermata</title>
+<style>
+  :root {
+    --bg: #150a0e; --line: #45353b; --rule: #30232a; --text: #f1e6e4; --muted: #b39fa3; --note: #cdbfc2;
+    --gold: #e0899a; --brass: #c99a3e; --brass-hi: #ecc66e; --red: #e8837a;
+    --display: 'Macondo', 'Old Standard TT', Georgia, serif; --serif: 'Old Standard TT', Georgia, 'Palatino Linotype', serif;
+  }
+  html, body { height: 100%; margin: 0; overflow-x: clip; }
+  body {
+    display: grid; place-items: center; padding: 32px 20px; box-sizing: border-box;
+    background: var(--bg); color: var(--text); font: 18px/1.55 var(--serif);
+    overflow-x: clip;
+  }
+  main { position: relative; isolation: isolate; max-width: 30rem; }
+  /* Velo di griglia da battaglia dietro al marchio, come nella pagina d'ingresso dell'app. */
+  main::before {
+    content: ''; position: absolute; inset: -30% -25%; z-index: -1;
+    background-image: linear-gradient(var(--rule) 1px, transparent 1px), linear-gradient(90deg, var(--rule) 1px, transparent 1px);
+    background-size: 40px 40px; background-position: center;
+    -webkit-mask-image: radial-gradient(closest-side, #000 30%, transparent);
+    mask-image: radial-gradient(closest-side, #000 30%, transparent);
+  }
+  .mark { margin: 0; font: 400 clamp(52px, 14vw, 96px)/.9 var(--display); color: var(--gold); }
+  .mark::after {
+    content: ''; display: block; width: min(100%, 360px); height: 4px; margin-top: 18px;
+    border-top: 1px solid var(--brass-hi); border-bottom: 1px solid var(--brass);
+  }
+  h2 { margin: 26px 0 8px; font: 400 28px/1.2 var(--display); }
+  p { margin: 0 0 12px; color: var(--note); }
+  .small { color: var(--muted); font-size: 15px; }
+  [data-state="error"] h2 { color: var(--red); }
+  [hidden] { display: none; }
+</style>
+</head>
+<body>
+<main data-state="ok">
+  <h1 class="mark">BattleGrid</h1>
+  <section data-for="ok">
+    <h2 data-t="okTitle">Email confermata</h2>
+    <p data-t="okText">Il tuo account è attivo. Torna nell’app e accedi con email e password: compagnia, mappe e impostazioni si salveranno anche nel cloud.</p>
+    <p class="small" data-t="okNote">Puoi chiudere questa pagina.</p>
+  </section>
+  <section data-for="error" hidden>
+    <h2 data-t="errTitle">Link non più valido</h2>
+    <p data-t="errText">Il link di conferma è scaduto o è già stato usato. Se hai già confermato, accedi dall’app. Altrimenti registrati di nuovo con la stessa email per ricevere un link nuovo.</p>
+  </section>
+</main>
+<script>
+  // Supabase aggiunge l'esito all'indirizzo: #error=…&error_code=otp_expired se il link non vale più.
+  const params = new URLSearchParams(location.hash.slice(1) + '&' + location.search.slice(1));
+  const failed = params.has('error') || params.has('error_code');
+  if (location.hash || location.search) history.replaceState(null, '', location.pathname);
+  const main = document.querySelector('main');
+  main.dataset.state = failed ? 'error' : 'ok';
+  for (const s of document.querySelectorAll('[data-for]')) s.hidden = s.dataset.for !== main.dataset.state;
+  if (!/^it\b/i.test(navigator.language || 'it')) {
+    document.documentElement.lang = 'en';
+    const en = {
+      okTitle: 'Email confirmed',
+      okText: 'Your account is active. Go back to the app and sign in with your email and password: party, maps and settings will be saved in the cloud too.',
+      okNote: 'You can close this page.',
+      errTitle: 'This link is no longer valid',
+      errText: 'The confirmation link has expired or was already used. If you already confirmed, sign in from the app. Otherwise sign up again with the same email to get a new link.',
+    };
+    for (const el of document.querySelectorAll('[data-t]')) el.textContent = en[el.dataset.t];
+    document.title = 'BattleGrid: ' + en[failed ? 'errTitle' : 'okTitle'].toLowerCase();
+  }
+</script>
+</body>
+</html>
