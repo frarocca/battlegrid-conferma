@@ -1,13 +1,14 @@
 <!doctype html>
-<!-- Pagina d'arrivo del link di conferma dell'email (docs/piani/PIANO_CLOUD.md, C4). Supabase conferma l'account
-     prima di reindirizzare qui: la pagina dice solo di tornare nell'app e accedere. Statica, senza richieste di rete;
-     i gettoni nell'indirizzo (#access_token=…) non vengono letti e si tolgono dalla barra. Colori da tokens.css. -->
+<!-- Pagina d'arrivo dei link via email di BattleGrid (docs/piani/PIANO_CLOUD.md, C4). Conferma dell'account: Supabase
+     conferma prima di reindirizzare qui e la pagina dice solo di tornare nell'app. Recupero della password
+     (#…&type=recovery): un modulo manda la nuova password a Supabase con il gettone del link, l'unica richiesta di rete.
+     L'indirizzo si ripulisce subito, così il gettone non resta nella barra né nella cronologia. Colori da tokens.css. -->
 <html lang="it">
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <meta name="referrer" content="no-referrer">
-<meta http-equiv="Content-Security-Policy" content="default-src 'none'; style-src 'unsafe-inline'; script-src 'unsafe-inline'">
+<meta http-equiv="Content-Security-Policy" content="default-src 'none'; style-src 'unsafe-inline'; script-src 'unsafe-inline'; connect-src https://kcppvftywdssvsxniksk.supabase.co; form-action 'none'">
 <title>BattleGrid: email confermata</title>
 <style>
   :root {
@@ -40,6 +41,20 @@
   .small { color: var(--muted); font-size: 15px; }
   [data-state="error"] h2 { color: var(--red); }
   [hidden] { display: none; }
+  form { display: grid; gap: 14px; margin-top: 18px; }
+  label { display: grid; gap: 5px; color: var(--note); font-size: 15px; }
+  input {
+    font: inherit; font-size: 17px; color: var(--text); background: #0d0609; padding: 9px 11px;
+    border: 1px solid var(--line); border-radius: 0;
+  }
+  input:focus-visible, button:focus-visible { outline: 2px solid var(--gold); outline-offset: 2px; }
+  button {
+    justify-self: start; font: inherit; font-size: 17px; padding: 9px 18px; cursor: pointer;
+    color: #1d0d11; background: var(--brass-hi); border: 1px solid var(--brass); border-radius: 0;
+  }
+  button:hover:not(:disabled) { background: #f4d68e; }
+  button:disabled { opacity: .6; cursor: progress; }
+  .msg { margin: 0; padding: 8px 12px; border-left: 2px solid var(--red); color: var(--red); background: #2e1418; }
 </style>
 </head>
 <body>
@@ -50,31 +65,102 @@
     <p data-t="okText">Il tuo account è attivo. Torna nell’app e accedi con email e password: compagnia, mappe e impostazioni si salveranno anche nel cloud.</p>
     <p class="small" data-t="okNote">Puoi chiudere questa pagina.</p>
   </section>
+  <section data-for="recovery" hidden>
+    <h2 data-t="recTitle">Nuova password</h2>
+    <p data-t="recText">Scegli la nuova password del tuo account, poi accedi dall’app.</p>
+    <form id="recovery" novalidate>
+      <input type="text" name="username" autocomplete="username" hidden>
+      <label><span data-t="recNew">Nuova password</span>
+        <input id="pw1" type="password" autocomplete="new-password" minlength="6" required></label>
+      <label><span data-t="recAgain">Ripeti la password</span>
+        <input id="pw2" type="password" autocomplete="new-password" minlength="6" required></label>
+      <p class="msg" id="msg" role="alert" hidden></p>
+      <button type="submit" data-t="recSave">Salva la nuova password</button>
+    </form>
+  </section>
+  <section data-for="changed" hidden>
+    <h2 data-t="chTitle">Password cambiata</h2>
+    <p data-t="chText">Torna nell’app e accedi con la nuova password.</p>
+    <p class="small" data-t="okNote">Puoi chiudere questa pagina.</p>
+  </section>
   <section data-for="error" hidden>
     <h2 data-t="errTitle">Link non più valido</h2>
-    <p data-t="errText">Il link di conferma è scaduto o è già stato usato. Se hai già confermato, accedi dall’app. Altrimenti registrati di nuovo con la stessa email per ricevere un link nuovo.</p>
+    <p data-t="errText">Il link è scaduto o è già stato usato. Per la conferma dell’account: se hai già confermato, accedi dall’app, altrimenti registrati di nuovo con la stessa email. Per la password: dall’app tocca di nuovo «Password dimenticata?».</p>
   </section>
 </main>
 <script>
-  // Supabase aggiunge l'esito all'indirizzo: #error=…&error_code=otp_expired se il link non vale più.
+  const SUPABASE = 'https://kcppvftywdssvsxniksk.supabase.co';
+  const KEY = 'sb_publishable_godoz6sNycJoxhDGJ6IbKw_N_Kz_mV8'; // chiave pubblica, la stessa dell'app
+  // Supabase aggiunge l'esito all'indirizzo: #error=…&error_code=otp_expired se il link non vale più,
+  // #access_token=…&type=recovery per il recupero della password.
   const params = new URLSearchParams(location.hash.slice(1) + '&' + location.search.slice(1));
+  const token = params.get('access_token');
   const failed = params.has('error') || params.has('error_code');
   if (location.hash || location.search) history.replaceState(null, '', location.pathname);
+  const en = !/^it\b/i.test(navigator.language || 'it');
+  const T = en ? {
+    okTitle: 'Email confirmed',
+    okText: 'Your account is active. Go back to the app and sign in with your email and password: party, maps and settings will be saved in the cloud too.',
+    okNote: 'You can close this page.',
+    recTitle: 'New password', recText: 'Choose the new password for your account, then sign in from the app.',
+    recNew: 'New password', recAgain: 'Repeat the password', recSave: 'Save the new password',
+    chTitle: 'Password changed', chText: 'Go back to the app and sign in with the new password.',
+    errTitle: 'This link is no longer valid',
+    errText: 'The link has expired or was already used. For account confirmation: if you already confirmed, sign in from the app, otherwise sign up again with the same email. For the password: tap “Forgot your password?” again in the app.',
+    short: 'The password needs at least 6 characters.', mismatch: 'The two passwords are different.',
+    same: 'Choose a password different from the old one.', expired: 'The link has expired: ask for a new one from the app.',
+    network: 'No connection: check the network and try again.', generic: 'The password was not changed: {e}',
+    saving: 'Saving…',
+  } : {
+    short: 'La password deve avere almeno 6 caratteri.', mismatch: 'Le due password sono diverse.',
+    same: 'Scegli una password diversa da quella di prima.', expired: 'Il link è scaduto: chiedine uno nuovo dall’app.',
+    network: 'Nessuna connessione: controlla la rete e riprova.', generic: 'La password non è stata cambiata: {e}',
+    saving: 'Salvataggio…',
+  };
   const main = document.querySelector('main');
-  main.dataset.state = failed ? 'error' : 'ok';
-  for (const s of document.querySelectorAll('[data-for]')) s.hidden = s.dataset.for !== main.dataset.state;
-  if (!/^it\b/i.test(navigator.language || 'it')) {
-    document.documentElement.lang = 'en';
-    const en = {
-      okTitle: 'Email confirmed',
-      okText: 'Your account is active. Go back to the app and sign in with your email and password: party, maps and settings will be saved in the cloud too.',
-      okNote: 'You can close this page.',
-      errTitle: 'This link is no longer valid',
-      errText: 'The confirmation link has expired or was already used. If you already confirmed, sign in from the app. Otherwise sign up again with the same email to get a new link.',
-    };
-    for (const el of document.querySelectorAll('[data-t]')) el.textContent = en[el.dataset.t];
-    document.title = 'BattleGrid: ' + en[failed ? 'errTitle' : 'okTitle'].toLowerCase();
+  function show(state) {
+    main.dataset.state = state;
+    for (const s of document.querySelectorAll('[data-for]')) s.hidden = s.dataset.for !== state;
+    const title = document.querySelector(`[data-for="${state}"] h2`);
+    if (title) document.title = 'BattleGrid: ' + title.textContent.toLowerCase();
   }
+  if (en) {
+    document.documentElement.lang = 'en';
+    for (const el of document.querySelectorAll('[data-t]')) if (T[el.dataset.t]) el.textContent = T[el.dataset.t];
+  }
+  show(failed ? 'error' : params.get('type') === 'recovery' && token ? 'recovery' : 'ok');
+
+  const form = document.getElementById('recovery');
+  const msg = document.getElementById('msg');
+  const say = (text) => { msg.textContent = text; msg.hidden = !text; };
+  form.addEventListener('submit', async (e) => {
+    e.preventDefault();
+    const pw1 = document.getElementById('pw1').value, pw2 = document.getElementById('pw2').value;
+    if (pw1.length < 6) return say(T.short);
+    if (pw1 !== pw2) return say(T.mismatch);
+    say('');
+    const button = form.querySelector('button');
+    const label = button.textContent;
+    button.disabled = true; button.textContent = T.saving;
+    try {
+      const res = await fetch(`${SUPABASE}/auth/v1/user`, {
+        method: 'PUT',
+        headers: { apikey: KEY, Authorization: `Bearer ${token}`, 'Content-Type': 'application/json' },
+        body: JSON.stringify({ password: pw1 }),
+      });
+      if (res.ok) { form.reset(); return show('changed'); }
+      const body = await res.json().catch(() => ({}));
+      const code = body.error_code ?? body.code;
+      if (code === 'weak_password') say(T.short);
+      else if (code === 'same_password') say(T.same);
+      else if (res.status === 401 || res.status === 403 || code === 'bad_jwt' || code === 'session_not_found') say(T.expired);
+      else say(T.generic.replace('{e}', body.msg ?? body.message ?? res.status));
+    } catch {
+      say(T.network);
+    } finally {
+      button.disabled = false; button.textContent = label;
+    }
+  });
 </script>
 </body>
 </html>
