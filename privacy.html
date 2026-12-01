@@ -1,5 +1,5 @@
 <!doctype html>
-<!-- Norme sulla privacy di BattleGrid, richieste da Google per pubblicare l'accesso con Google (docs/piani/PIANO_CLOUD.md, C5).
+<!-- Informativa sulla privacy di BattleGrid (GDPR, art. 13), chiesta anche da Google per pubblicare l'accesso con Google (docs/piani/PIANO_CLOUD.md, C5).
      Pubblicata con conferma.html dal repository frarocca/battlegrid-conferma. Colori da tokens.css. -->
 <html lang="it">
 <head>
@@ -7,7 +7,7 @@
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <meta name="referrer" content="no-referrer">
 <meta http-equiv="Content-Security-Policy" content="default-src 'none'; style-src 'unsafe-inline'">
-<title>BattleGrid: privacy</title>
+<title>BattleGrid: informativa sulla privacy</title>
 <style>
   :root {
     --bg: #150a0e; --line: #45353b; --rule: #30232a; --text: #f1e6e4; --muted: #b39fa3; --note: #cdbfc2;
@@ -41,22 +41,52 @@
   a:focus-visible { outline: 2px solid var(--gold); outline-offset: 2px; }
   ul { margin: 0 0 12px; padding-left: 1.2em; color: var(--note); }
   li { margin-bottom: 6px; }
+  strong { color: var(--text); font-weight: 400; font-style: italic; }
 </style>
 </head>
 <body>
 <main>
   <h1 class="mark">BattleGrid</h1>
-  <h2>Norme sulla privacy</h2>
-  <p>BattleGrid è un'app per giocare battaglie tattiche da tavolo. Funziona anche senza account; il cloud serve solo a ritrovare i tuoi dati su più dispositivi.</p>
-  <h2>Cosa salviamo</h2>
+  <h2>Informativa sulla privacy</h2>
+  <p>BattleGrid è un'app gratuita per giocare battaglie tattiche da tavolo. Funziona anche senza account: in quel caso tutto resta sul tuo dispositivo e non riceviamo nulla. L'account serve solo a ritrovare i tuoi dati su più dispositivi. Questa informativa spiega, come chiede il Regolamento europeo 2016/679 (GDPR, art. 13), quali dati trattiamo quando lo usi.</p>
+
+  <h2>Chi tratta i dati</h2>
+  <p>Titolare del trattamento è Francesco Rocca, sviluppatore di BattleGrid (<a href="https://github.com/frarocca">frarocca</a> su GitHub). Per qualsiasi domanda o richiesta scrivi a <a href="mailto:developer.frarocca@gmail.com">developer.frarocca@gmail.com</a>.</p>
+
+  <h2>Cosa raccogliamo</h2>
   <ul>
-    <li>L'indirizzo email dell'account e, se entri con Google o GitHub, il nome e l'immagine del profilo che il servizio ci passa. Non chiediamo altri permessi.</li>
-    <li>Le schede, i salvataggi e le impostazioni che sincronizzi, con le immagini che hai caricato (sfondi, ritratti).</li>
+    <li><strong>Account</strong>: l'indirizzo email e la password, che il servizio di accesso conserva cifrata e che noi non vediamo. Se entri con Google, il nome e l'immagine del profilo che Google ci passa; non chiediamo altri permessi.</li>
+    <li><strong>Dati di gioco</strong>: le schede, i salvataggi e le impostazioni che sincronizzi, con le immagini che carichi (sfondi, ritratti).</li>
+    <li><strong>Dati tecnici</strong>: i fornitori qui sotto registrano, per sicurezza e funzionamento, l'indirizzo IP e i dati della richiesta, che conservano per un periodo limitato.</li>
   </ul>
-  <p>I dati stanno su <a href="https://supabase.com/privacy">Supabase</a>, visibili solo al tuo account. Non li vendiamo, non li condividiamo e non usiamo pubblicità né tracciamento.</p>
-  <h2>Cancellazione</h2>
-  <p>Per cancellare l'account e tutti i dati nel cloud scrivi a <a href="mailto:developer.frarocca@gmail.com">developer.frarocca@gmail.com</a> dall'indirizzo dell'account: li eliminiamo entro 30 giorni. I dati sul dispositivo restano finché non disinstalli l'app.</p>
-  <p class="small">Ultimo aggiornamento: 7 novembre 2026.</p>
+  <p>Nella partita online i messaggi fra i giocatori passano dal servizio Supabase cifrati da un capo all'altro: non possiamo leggerli e non vengono conservati.</p>
+
+  <h2>Perché e su quale base</h2>
+  <p>Usiamo i dati solo per fornirti il servizio che chiedi creando l'account: accesso, salvataggio e sincronizzazione (art. 6.1.b GDPR). I dati tecnici servono a tenere il servizio sicuro e funzionante (legittimo interesse, art. 6.1.f). Non vendiamo né cediamo i dati, non usiamo pubblicità, analisi del comportamento o profilazione.</p>
+
+  <h2>Chi li riceve</h2>
+  <ul>
+    <li><a href="https://supabase.com/privacy">Supabase</a>: accesso, database e archivio delle immagini, su server nell'Unione europea (Irlanda). I dati di ciascun account sono leggibili solo da quell'account.</li>
+    <li><a href="https://policies.google.com/privacy">Google</a>, solo se scegli di entrare con Google.</li>
+    <li><a href="https://docs.github.com/site-policy/privacy-policies/github-general-privacy-statement">GitHub</a>, che ospita il sito e queste pagine.</li>
+  </ul>
+  <p>Questi fornitori agiscono come responsabili del trattamento o come titolari autonomi per i propri servizi. Sono società con sede negli Stati Uniti: l'eventuale trasferimento dei dati fuori dall'Unione europea è coperto dalle clausole contrattuali standard della Commissione europea o dal Data Privacy Framework UE-USA.</p>
+
+  <h2>Per quanto tempo</h2>
+  <p>Teniamo i dati finché l'account esiste. Quando chiedi la cancellazione eliminiamo account, dati di gioco e immagini entro 30 giorni; le copie di sicurezza del fornitore scadono poi da sole secondo i suoi tempi. I dati sul dispositivo restano finché non esci dall'account, cancelli i dati del sito o disinstalli l'app.</p>
+
+  <h2>Cookie e memoria del dispositivo</h2>
+  <p>L'app salva sul dispositivo (memoria locale del browser o dell'app) solo ciò che le serve per funzionare: i tuoi dati, le impostazioni e la sessione di accesso. Non usiamo cookie di profilazione né strumenti di tracciamento, quindi non serve un consenso.</p>
+
+  <h2>Età</h2>
+  <p>Per creare un account devi avere almeno 14 anni. Sotto quell'età puoi usare l'app senza account.</p>
+
+  <h2>I tuoi diritti</h2>
+  <p>Puoi chiederci in qualsiasi momento di accedere ai tuoi dati, correggerli, cancellarli, limitarne il trattamento, opporti o riceverne una copia in un formato leggibile (artt. 15–21 GDPR). Scrivi a <a href="mailto:developer.frarocca@gmail.com">developer.frarocca@gmail.com</a> dall'indirizzo dell'account: rispondiamo entro 30 giorni. Hai anche il diritto di presentare reclamo al <a href="https://www.garanteprivacy.it">Garante per la protezione dei dati personali</a>.</p>
+
+  <h2>Modifiche</h2>
+  <p>Se questa informativa cambia in modo importante lo diremo nell'app. La data qui sotto indica l'ultima versione.</p>
+  <p class="small">Ultimo aggiornamento: 1 dicembre 2026.</p>
 </main>
 </body>
 </html>
